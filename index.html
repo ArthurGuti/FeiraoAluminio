@@ -16,6 +16,23 @@
     />
 
     <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="images/logo feirao.png"
+    />
+    <!-- fallback / legacy -->
+    <link rel="shortcut icon" href="images/logo feirao.png" />
+    <!-- apple touch icon (iOS) -->
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="images/logo feirao.png"
+    />
+    <!-- theme color for chrome on android -->
+    <meta name="theme-color" content="#1759ff" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
   </head>
   <body>
     <script
@@ -88,6 +105,30 @@
             </form>
 
             <div
+              id="searchNoResults"
+              class="search-noresults visually-hidden"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <div class="search-noresults__inner">
+                <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                <div class="search-noresults__text">
+                  <strong>Nenhum resultado encontrado</strong>
+                  <div class="small text-muted">
+                    Tente outros termos ou verifique a ortografia.
+                  </div>
+                </div>
+                <button
+                  class="btn btn-link btn-sm search-noresults__close"
+                  aria-label="Fechar mensagem de resultado"
+                >
+                  Fechar
+                </button>
+              </div>
+            </div>
+
+            <div
               class="justify-content-end mt-2 ms-auto d-flex align-items-center gap-2"
             >
               <button
@@ -101,6 +142,9 @@
               <button
                 class="btn btn-outline-secondary d-flex align-items-center"
                 aria-label="Lista de compras"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#cartOffcanvas"
+                aria-controls="cartOffcanvas"
               >
                 <i class="bi bi-cart-fill me-1" aria-hidden="true"></i>
                 <span class="d-none d-md-inline">Lista</span>
@@ -123,7 +167,7 @@
               <article
                 class="category-tile"
                 style="
-                  background-image: url('/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png');
+                  background-image: url('images/panelas-de-ferro-oxford.webp');
                 "
                 aria-label="Tile Aroma"
               >
@@ -144,7 +188,7 @@
               <article
                 class="category-tile"
                 style="
-                  background-image: url('/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png');
+                  background-image: url('images/panelas-de-aluminio-gourmet-oxford.webp');
                 "
                 aria-label="Tile Everyday"
               >
@@ -160,7 +204,7 @@
               <article
                 class="category-tile"
                 style="
-                  background-image: url('/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png');
+                  background-image: url('images/panelas-de-aluminio-everyday-oxford.webp');
                 "
                 aria-label="Tile Gourmet"
               >
@@ -178,7 +222,7 @@
               <article
                 class="category-tile"
                 style="
-                  background-image: url('/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png');
+                  background-image: url('images/panelas-de-aco-inox-oxford.webp');
                 "
                 aria-label="Tile CookingPro"
               >
@@ -193,11 +237,15 @@
         </div>
       </section>
 
-      <section class="products-section py-4" aria-labelledby="produtosTitle">
+      <section
+        id="panelonas"
+        class="products-section py-4"
+        aria-labelledby="produtosTitle"
+      >
         <div class="container">
           <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
             <button
-              class="btn btn-outline-dark"
+              class="btn-filter btn"
               data-bs-toggle="offcanvas"
               data-bs-target="#filtersOffcanvas"
               aria-controls="filtersOffcanvas"
@@ -206,13 +254,13 @@
             </button>
 
             <div class="flex-fill text-center">
-              <small class="text-muted">60 - 80 resultados</small>
+              <small class="text-muted">70 RESULTADOS</small>
             </div>
 
             <div class="ms-auto">
               <div class="dropdown">
                 <button
-                  class="btn btn-white border dropdown-toggle d-flex align-items-center"
+                  class="btn-filter btn dropdown-toggle d-flex align-items-center"
                   type="button"
                   id="sortDropdown"
                   data-bs-toggle="dropdown"
@@ -254,8 +302,16 @@
 
                   <div class="product-image mb-2">
                     <img
-                      src="/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png"
+                      class="product-image__base"
+                      src="images/panelaVermelha.webp"
                       alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaVermelhaHover.webp"
+                      alt=""
+                      aria-hidden="true"
                       loading="lazy"
                     />
                   </div>
@@ -290,19 +346,101 @@
               >
                 <div class="card-body p-3 d-flex flex-column">
                   <span class="badge-top" aria-hidden="true">LANÇAMENTO</span>
-                  <button class="fav-btn" aria-label="Favoritar">
-                    <i class="bi bi-heart"></i>
-                  </button>
+
                   <div class="product-image mb-2">
                     <img
-                      src="/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png"
-                      alt="Produto 2"
+                      class="product-image__base"
+                      src="images/panela azul.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaazulHover.png"
+                      alt=""
+                      aria-hidden="true"
                       loading="lazy"
                     />
                   </div>
-                  <div class="product-title">Produto exemplo 2</div>
+                  <div class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </div>
                   <div class="price-row">
-                    <div class="old-price">R$ 999,90</div>
+                    <div class="price">R$ 799,90</div>
+                  </div>
+                  <div class="installments">Ou 10x de R$ 79,99</div>
+                  <button class="btn btn-outline-secondary buy-btn mt-3">
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-hidden">
+              <article
+                class="card product-card position-relative"
+                aria-label="Produto 2"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">LANÇAMENTO</span>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panelaAluminio.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaAluminioHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </div>
+                  <div class="price-row">
+                    <div class="price">R$ 799,90</div>
+                  </div>
+                  <div class="installments">Ou 10x de R$ 79,99</div>
+                  <button class="btn btn-outline-secondary buy-btn mt-3">
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-hidden">
+              <article
+                class="card product-card position-relative"
+                aria-label="Produto 2"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">LANÇAMENTO</span>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/frigideiraFerro.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/frigideiraFerroHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </div>
+                  <div class="price-row">
                     <div class="price">R$ 799,90</div>
                   </div>
                   <div class="installments">Ou 10x de R$ 79,99</div>
@@ -329,29 +467,547 @@
               </div>
             </div>
 
-            <div class="col-6 col-md-3 js-hidden">
+            <div class="col-6 col-md-3 js-visible">
               <article
                 class="card product-card position-relative"
-                aria-label="Produto 3"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
               >
                 <div class="card-body p-3 d-flex flex-column">
-                  <span class="badge-top" aria-hidden="true">LANÇAMENTO</span>
-                  <button class="fav-btn" aria-label="Favoritar">
-                    <i class="bi bi-heart"></i>
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
                   </button>
+
                   <div class="product-image mb-2">
                     <img
-                      src="/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png"
-                      alt="Produto 3"
+                      class="product-image__base"
+                      src="images/panelaVermelha.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaVermelhaHover.webp"
+                      alt=""
+                      aria-hidden="true"
                       loading="lazy"
                     />
                   </div>
-                  <div class="product-title">Produto exemplo 3</div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
                   <div class="price-row">
-                    <div class="old-price">R$ 1.199,90</div>
-                    <div class="price">R$ 999,90</div>
+                    <div class="price">R$ 899,10</div>
                   </div>
-                  <div class="installments">Ou 10x de R$ 99,99</div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panela azul.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaazulHover.png"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="price">R$ 899,10</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">18% OFF</span>
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panelaVermelha.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaVermelhaHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="old-price">R$ 1.099,90</div>
+                    <div class="price">R$ 899,10</div>
+                    <div class="discount-pill">18%OFF</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panelaAluminio.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaAluminioHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="price">R$ 899,10</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">18% OFF</span>
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panela azul.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaazulHover.png"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="old-price">R$ 1.099,90</div>
+                    <div class="price">R$ 899,10</div>
+                    <div class="discount-pill">18%OFF</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">18% OFF</span>
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panelaAluminioHover2.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaAluminioHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="old-price">R$ 1.099,90</div>
+                    <div class="price">R$ 899,10</div>
+                    <div class="discount-pill">18%OFF</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">18% OFF</span>
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panelaVermelha.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaVermelhaHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="old-price">R$ 1.099,90</div>
+                    <div class="price">R$ 899,10</div>
+                    <div class="discount-pill">18%OFF</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">18% OFF</span>
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panelaAluminio.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaAluminioHover2.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="old-price">R$ 1.099,90</div>
+                    <div class="price">R$ 899,10</div>
+                    <div class="discount-pill">18%OFF</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-visible">
+              <article
+                class="card product-card position-relative"
+                tabindex="0"
+                aria-label="Produto Jogo de Panelas"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <span class="badge-top" aria-hidden="true">18% OFF</span>
+                  <button class="fav-btn" aria-label="Favoritar produto">
+                    <i class="bi bi-heart" aria-hidden="true"></i>
+                  </button>
+
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panela azul.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaazulHover.png"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <h3 class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </h3>
+
+                  <div class="price-row">
+                    <div class="old-price">R$ 1.099,90</div>
+                    <div class="price">R$ 899,10</div>
+                    <div class="discount-pill">18%OFF</div>
+                  </div>
+
+                  <div class="installments">Ou 10x de R$ 109,99 sem juros</div>
+
+                  <button
+                    class="btn btn-outline-secondary buy-btn mt-3"
+                    aria-label="Comprar este produto"
+                  >
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-6 col-md-3 js-hidden">
+              <article
+                class="card product-card position-relative"
+                aria-label="Produto 2"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panela azul.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaazulHover.png"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </div>
+                  <div class="price-row">
+                    <div class="price">R$ 799,90</div>
+                  </div>
+                  <div class="installments">Ou 10x de R$ 79,99</div>
+                  <button class="btn btn-outline-secondary buy-btn mt-3">
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-hidden">
+              <article
+                class="card product-card position-relative"
+                aria-label="Produto 2"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/panelaAluminio.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/panelaAluminioHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </div>
+                  <div class="price-row">
+                    <div class="price">R$ 799,90</div>
+                  </div>
+                  <div class="installments">Ou 10x de R$ 79,99</div>
+                  <button class="btn btn-outline-secondary buy-btn mt-3">
+                    COMPRAR
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3 js-hidden">
+              <article
+                class="card product-card position-relative"
+                aria-label="Produto 2"
+              >
+                <div class="card-body p-3 d-flex flex-column">
+                  <div class="product-image mb-2">
+                    <img
+                      class="product-image__base"
+                      src="images/frigideiraFerro.webp"
+                      alt="Jogo de panelas RedSilver"
+                      loading="lazy"
+                    />
+                    <img
+                      class="product-image__hover"
+                      src="images/frigideiraFerroHover.webp"
+                      alt=""
+                      aria-hidden="true"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="product-title">
+                    Jogo de Panelas Antiaderentes para Indução 5 peças
+                    Everyday...
+                  </div>
+                  <div class="price-row">
+                    <div class="price">R$ 799,90</div>
+                  </div>
+                  <div class="installments">Ou 10x de R$ 79,99</div>
                   <button class="btn btn-outline-secondary buy-btn mt-3">
                     COMPRAR
                   </button>
@@ -391,7 +1047,7 @@
                 As panelas <span class="text-highlight">RedSilver</span> possuem
                 o revestimento antiaderente mais potente do mundo...
               </p>
-              <a href="#" class="btn hero-cta mt-3" role="button"
+              <a href="#panelonas" class="btn hero-cta mt-3" role="button"
                 >QUERO COMPRAR AGORA</a
               >
             </div>
@@ -410,7 +1066,463 @@
       </section>
     </main>
 
-    <footer class="footer bg-light mt-5 py-4" role="contentinfo">
+    <div
+      class="offcanvas offcanvas-start"
+      tabindex="-1"
+      id="filtersOffcanvas"
+      aria-labelledby="filtersOffcanvasLabel"
+    >
+      <div class="offcanvas-header">
+        <div class="d-flex align-items-center">
+          <img
+            src="images/logo feirao.png"
+            alt="Logo"
+            style="height: 36px; width: auto; margin-right: 0.5rem"
+          />
+          <h5 class="offcanvas-title mb-0" id="filtersOffcanvasLabel">
+            Filtros
+          </h5>
+        </div>
+        <button
+          type="button"
+          class="btn-close text-reset"
+          data-bs-dismiss="offcanvas"
+          aria-label="Fechar"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body d-flex flex-column">
+        <div class="mb-3">
+          <label for="filterSearch" class="form-label">Buscar filtro</label>
+          <input
+            id="filterSearch"
+            class="form-control"
+            type="search"
+            placeholder="Ex.: panelas antiaderentes"
+            aria-label="Buscar filtro"
+          />
+        </div>
+
+        <div class="mb-3">
+          <h6 class="mb-2">Categoria</h6>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat1"
+            />
+            <label class="form-check-label" for="cat1">Panelas</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat2"
+            />
+            <label class="form-check-label" for="cat2">Caçarolas</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat3"
+            />
+            <label class="form-check-label" for="cat3">Acessórios</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <h6 class="mb-2">Faixa de preço</h6>
+          <div class="d-flex gap-2">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="R$ min"
+              aria-label="Preço mínimo"
+            />
+            <input
+              type="number"
+              class="form-control"
+              placeholder="R$ max"
+              aria-label="Preço máximo"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <h6 class="mb-2">Marca</h6>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="brand"
+              id="brandAny"
+              checked
+            />
+            <label class="form-check-label" for="brandAny">Qualquer</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="brand"
+              id="brand1"
+            />
+            <label class="form-check-label" for="brand1">RedSilver</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="brand"
+              id="brand2"
+            />
+            <label class="form-check-label" for="brand2">Oxford</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <h6 class="mb-2">Cor</h6>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat1"
+            />
+            <label class="form-check-label" for="cat1">Prata</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat2"
+            />
+            <label class="form-check-label" for="cat2">Verde</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat3"
+            />
+            <label class="form-check-label" for="cat3">Vermelho</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat3"
+            />
+            <label class="form-check-label" for="cat3">Azul</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat3"
+            />
+            <label class="form-check-label" for="cat3">Amarelo</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat3"
+            />
+            <label class="form-check-label" for="cat3">Cinza</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat3"
+            />
+            <label class="form-check-label" for="cat3">Preta</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="cat3"
+            />
+            <label class="form-check-label" for="cat3">Aço</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <h6 class="mb-2">Antiaderente</h6>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="brand"
+              id="brandAny"
+              checked
+            />
+            <label class="form-check-label" for="brandAny">Sim</label>
+          </div>
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="brand"
+              id="brand1"
+            />
+            <label class="form-check-label" for="brand1">Não</label>
+          </div>
+        </div>
+
+        <div class="mt-auto d-flex gap-2">
+          <button
+            type="button"
+            class="btn btn-outline-secondary w-50"
+            id="resetFiltersBtn"
+          >
+            Limpar
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary w-50"
+            id="applyFiltersBtn"
+          >
+            Aplicar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="offcanvas offcanvas-end"
+      tabindex="-1"
+      id="cartOffcanvas"
+      aria-labelledby="cartOffcanvasLabel"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="cartOffcanvasLabel">
+          <i class="bi bi-cart-fill me-2" aria-hidden="true"></i> Meu Carrinho
+        </h5>
+        <button
+          type="button"
+          class="btn-close text-reset"
+          data-bs-dismiss="offcanvas"
+          aria-label="Fechar"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body d-flex flex-column">
+        <div class="cart-empty text-center py-4" id="cartEmptyState">
+          <img
+            src="/mnt/data/91b19fb9-33a1-4d82-8434-1c969054da10.png"
+            alt=""
+            style="
+              max-width: 180px;
+              width: 40%;
+              height: auto;
+              opacity: 0.95;
+              margin-bottom: 1rem;
+            "
+            loading="lazy"
+          />
+          <h6 class="mb-2">Seu carrinho está vazio</h6>
+          <p class="text-muted mb-3">
+            Adicione produtos e eles aparecerão aqui.
+          </p>
+          <a
+            href="#categoryTitle"
+            class="btn btn-outline-primary"
+            id="continueShoppingBtn"
+          >
+            Continue comprando
+          </a>
+        </div>
+        <div
+          id="cartItems"
+          style="display: none; flex: 1; overflow: auto"
+        ></div>
+
+        <div id="cartFooter" class="mt-auto" style="display: none">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="small text-muted">Subtotal</div>
+            <div class="fw-bold" id="cartSubtotal">R$ 0,00</div>
+          </div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-primary" id="checkoutBtn">
+              Finalizar compra
+            </button>
+            <button class="btn btn-outline-secondary" id="clearCartBtn">
+              Limpar carrinho
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="offcanvas offcanvas-end"
+      tabindex="-1"
+      id="loginOffcanvas"
+      aria-labelledby="loginOffcanvasLabel"
+    >
+      <div class="offcanvas-header">
+        <div class="d-flex align-items-center">
+          <h5 class="offcanvas-title mb-0" id="loginOffcanvasLabel">Entrar</h5>
+        </div>
+        <button
+          type="button"
+          class="btn-close text-reset"
+          data-bs-dismiss="offcanvas"
+          aria-label="Fechar"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <form id="loginForm" class="d-flex flex-column gap-3" novalidate>
+          <div>
+            <label for="loginEmail" class="form-label small">E-mail</label>
+            <input
+              id="loginEmail"
+              name="email"
+              type="email"
+              class="form-control"
+              placeholder="seu@exemplo.com"
+              required
+            />
+            <div class="invalid-feedback">Informe um e-mail válido.</div>
+          </div>
+
+          <div>
+            <label for="loginPassword" class="form-label small">Senha</label>
+            <div class="input-group">
+              <input
+                id="loginPassword"
+                name="password"
+                type="password"
+                class="form-control"
+                placeholder="••••••••"
+                required
+                minlength="6"
+                aria-describedby="showPassBtn"
+              />
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                id="showPassBtn"
+                aria-label="Mostrar senha"
+              >
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="invalid-feedback">
+              A senha precisa ter ao menos 6 caracteres.
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe" />
+              <label class="form-check-label small" for="rememberMe"
+                >Lembrar</label
+              >
+            </div>
+            <a href="#" class="small">Esqueceu a senha?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Entrar</button>
+
+          <div class="text-center text-muted small">ou entre com</div>
+
+          <div class="d-grid gap-2">
+            <button
+              type="button"
+              class="btn btn-outline-danger social-btn"
+              id="googleLogin"
+            >
+              <i class="bi bi-google me-2"></i> Entrar com Google
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-primary social-btn"
+              id="facebookLogin"
+            >
+              <i class="bi bi-facebook me-2"></i> Entrar com Facebook
+            </button>
+          </div>
+
+          <div class="text-center mt-2">
+            <small
+              >Não tem conta?
+              <a href="#" id="openRegister">Cadastre-se</a></small
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer bg-light py-4" role="contentinfo">
+      <div class="footer-top py-3">
+        <div class="container">
+          <div class="row align-items-center text-center text-md-start gy-3">
+            <div class="col-12 col-md-4">
+              <div class="fw-bold mb-2">Pague com</div>
+              <div
+                class="d-flex justify-content-center justify-content-md-start gap-3 align-items-center flex-wrap"
+              >
+                <img
+                  src="images/amex___3b60741b3b05084b50f50d81cc7fd15f.svg"
+                  alt="Pix"
+                  class="footer-pay-icon"
+                />
+                <img
+                  src="images/visa___eea14f151d9b7e48c3e39ad5f1da4f28.svg"
+                  alt="Visa"
+                  class="footer-pay-icon"
+                />
+                <img
+                  src="images/elo___674c1637292cf7bc16d86bd9cd1bf6b7.svg"
+                  alt="Mastercard"
+                  class="footer-pay-icon"
+                />
+                <img
+                  src="images/mastercard___f565a0a3d74533dd98931ab9841ccd0d.svg"
+                  alt="Elo"
+                  class="footer-pay-icon"
+                />
+                <img
+                  src="images/pix___1b91d227de92aae4daaee1314656443d.svg"
+                  alt="Amex"
+                  class="footer-pay-icon"
+                />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div
+                class="d-flex justify-content-center gap-3 align-items-center"
+              ></div>
+            </div>
+
+            <div class="col-12 col-md-4 text-md-end">
+              <address class="mb-0 text-muted small">
+                Feirão do Alumínio S/A | CNPJ: 05.785.394/0001-54<br />
+                Avenida Navarro de Andrade, n 678 - Bairro Centro - Santa Fé do
+                Sul/SP. CEP 15775-578.
+              </address>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="container">
         <div class="row align-items-center gy-3">
           <div class="col-12 col-md-4 text-center text-md-start">
@@ -420,13 +1532,22 @@
             >
           </div>
           <div class="col-12 col-md-4 text-center my-2 my-md-0">
-            <a href="#" class="mx-2 text-dark" aria-label="Instagram"
+            <a
+              href="https://www.instagram.com  "
+              class="mx-2 text-dark"
+              aria-label="Instagram"
               ><i class="bi bi-instagram" aria-hidden="true"></i
             ></a>
-            <a href="#" class="mx-2 text-dark" aria-label="Facebook"
+            <a
+              href="www.google.com/search?client=opera&q=facebook&sourceid=opera&ie=UTF-8&oe=UTF-8"
+              class="mx-2 text-dark"
+              aria-label="Facebook"
               ><i class="bi bi-facebook" aria-hidden="true"></i
             ></a>
-            <a href="#" class="mx-2 text-dark" aria-label="WhatsApp"
+            <a
+              href="https://www.whatsapp.com/download?lang=pt"
+              class="mx-2 text-dark"
+              aria-label="WhatsApp"
               ><i class="bi bi-whatsapp" aria-hidden="true"></i
             ></a>
           </div>
